@@ -1,9 +1,8 @@
-// Standalone Pure Arch Niri configuration
-// Migrated from Emaki defaults + personal displays + personal keybindings
+// Pure Arch Niri configuration
 
 prefer-no-csd
 
-// ── Displays (from Emaki displays.kdl) ─────────────────────────────────
+// ── Displays ───────────────────────────────────────────────────────────
 output "DP-2" {
     mode "2560x1440@200.000"
     scale 1.0
@@ -19,20 +18,20 @@ output "eDP-1" {
     position x=0 y=0
 }
 
-// ── Autostart (Pure Arch replacements for Emaki shell) ─────────────────
+// ── Autostart ──────────────────────────────────────────────────────────
 spawn-at-startup "waybar"
 spawn-at-startup "mako"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
 spawn-at-startup "udiskie" "--no-automount"
-// Skwd Wall v2 daemon is enabled via systemd user service (skwd-walld.service).
-// Uncomment wpaperd below only if you disable skwd-walld and want static fallback:
+// Skwd Wall v2 runs via systemd user service (skwd-walld.service).
+// Uncomment wpaperd only if you disable skwd-walld:
 // spawn-at-startup "wpaperd"
 
-// ── Appearance & Layout (Emaki warm dark rose theme) ───────────────────
+// ── Layout & Appearance ────────────────────────────────────────────────
 layout {
     gaps 6
-    background-color "#14100d"
+    background-color "#09090b"
 
     focus-ring {
         off
@@ -41,8 +40,8 @@ layout {
     border {
         on
         width 2
-        active-color "#e780aaff"
-        inactive-color "#2c241eff"
+        active-color "#00d2ff99"
+        inactive-color "#27272aff"
     }
 
     shadow {
@@ -67,11 +66,11 @@ blur {
     passes 3
     offset 5.0
     noise 0.02
-    saturation 1.5
+    saturation 1.3
 }
 
 window-rule {
-    geometry-corner-radius 16
+    geometry-corner-radius 12
     clip-to-geometry true
 }
 
@@ -107,7 +106,6 @@ workspace "10"
 
 // ── Environment & Cursor ───────────────────────────────────────────────
 environment {
-    QT_QPA_PLATFORMTHEME "qt6ct"
     ELECTRON_OZONE_PLATFORM_HINT "auto"
 }
 
@@ -230,7 +228,7 @@ binds {
     Mod+Shift+Slash  { show-hotkey-overlay; }
     Mod+Shift+Period { show-hotkey-overlay; }
 
-    // Media, Volume & Brightness (Personal overrides preserved)
+    // Media, Volume & Brightness
     XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.5" "@DEFAULT_AUDIO_SINK@" "5%+"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.5" "@DEFAULT_AUDIO_SINK@" "5%-"; }
     XF86AudioMute        repeat=false allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }

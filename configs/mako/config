@@ -1,11 +1,11 @@
-# Mako — Emaki warm dark glass notifications (pure Arch)
+# Mako — Minimal dark Wayland notifications (Pure Arch)
 
 font=Noto Sans 11
-background-color=#14100de6
-text-color=#f2e6d8
-border-color=#e780aa99
+background-color=#111114e6
+text-color=#f4f4f5
+border-color=#3f3f46ff
 border-size=1
-border-radius=16
+border-radius=12
 padding=14,16
 margin=12
 width=360
@@ -15,9 +15,9 @@ anchor=top-right
 layer=overlay
 
 [urgency=low]
-border-color=#2c241eff
+border-color=#27272aff
 default-timeout=3000
 
 [urgency=high]
-border-color=#f0435aff
+border-color=#ff4d6dff
 default-timeout=0

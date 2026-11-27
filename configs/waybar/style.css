@@ -1,13 +1,4 @@
-/* Waybar — Pure Arch imitation of Emaki's floating liquid-glass top bar
- * Palette from Emaki ShellPalette.qml & kitty/theme.conf:
- *   Background / Plate : rgba(20, 16, 13, 0.86) (#14100d)
- *   Surface High       : rgba(42, 33, 26, 0.90) (#2a211a)
- *   Ink                : #f2e6d8 / #f4e9f0
- *   Muted              : #a39483
- *   Accent (Rose)      : #e780aa
- *   Glass Rim          : rgba(244, 233, 240, 0.18)
- *   Critical           : #f0435a
- */
+/* Waybar — Minimalist floating islands bar for Pure Arch + Niri */
 
 * {
   font-family: "Iosevka Nerd Font Mono", "Noto Sans", sans-serif;
@@ -20,97 +11,97 @@
 
 window#waybar {
   background: transparent;
-  color: #f2e6d8;
+  color: #f4f4f5;
 }
 
 tooltip {
-  background: rgba(28, 22, 18, 0.95);
-  color: #f2e6d8;
-  border: 1px solid rgba(244, 233, 240, 0.18);
-  border-radius: 14px;
+  background: rgba(17, 17, 20, 0.94);
+  color: #f4f4f5;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
   padding: 6px 10px;
 }
 
 tooltip label {
-  color: #f2e6d8;
+  color: #f4f4f5;
 }
 
-/* ── Floating Glass Islands ─────────────────────────────────────────────── */
+/* ── Floating Islands ───────────────────────────────────────────────────── */
 
 #custom-launcher,
 #workspaces,
 #clock,
 #system-island {
-  background: rgba(20, 16, 13, 0.84);
-  border: 1px solid rgba(244, 233, 240, 0.16);
-  border-radius: 18px;
-  min-height: 34px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  background: rgba(17, 17, 20, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 16px;
+  min-height: 32px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
-/* ── Left Island 1: Launcher Button (Arch Rose Accent) ──────────────────── */
+/* ── Left: Launcher ─────────────────────────────────────────────────────── */
 
 #custom-launcher {
-  color: #e780aa;
+  color: #00d2ff;
   font-size: 16px;
-  min-width: 36px;
+  min-width: 34px;
   padding: 0 11px 0 10px;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 #custom-launcher:hover {
-  background: rgba(231, 128, 170, 0.18);
-  border-color: rgba(231, 128, 170, 0.55);
+  background: rgba(0, 210, 255, 0.15);
+  border-color: rgba(0, 210, 255, 0.45);
 }
 
-/* ── Left Island 2: Niri Workspaces ─────────────────────────────────────── */
+/* ── Left: Niri Workspaces ──────────────────────────────────────────────── */
 
 #workspaces {
   padding: 3px 6px;
 }
 
 #workspaces button {
-  color: rgba(244, 233, 240, 0.55);
+  color: #71717a;
   background: transparent;
-  border-radius: 14px;
-  min-width: 26px;
+  border-radius: 12px;
+  min-width: 24px;
   padding: 0 7px;
   margin: 0 1px;
   transition: background-color 140ms ease, color 140ms ease;
 }
 
 #workspaces button:hover {
-  color: #f4e9f0;
-  background: rgba(244, 233, 240, 0.10);
+  color: #f4f4f5;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 #workspaces button.active {
-  color: #f4e9f0;
+  color: #f4f4f5;
   font-weight: 700;
-  background: rgba(231, 128, 170, 0.28);
-  border: 1px solid rgba(231, 128, 170, 0.55);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 #workspaces button.urgent {
-  color: #14100d;
-  background: #f0435a;
+  color: #09090b;
+  background: #ff4d6d;
 }
 
-/* ── Center Island: Clock & Date ────────────────────────────────────────── */
+/* ── Center: Clock ──────────────────────────────────────────────────────── */
 
 #clock {
-  color: #f2e6d8;
+  color: #f4f4f5;
   padding: 0 16px;
   letter-spacing: 0.2px;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 #clock:hover {
-  background: rgba(42, 33, 26, 0.90);
-  border-color: rgba(244, 233, 240, 0.28);
+  background: rgba(39, 39, 42, 0.88);
+  border-color: rgba(255, 255, 255, 0.20);
 }
 
-/* ── Right Island: System Controls ──────────────────────────────────────── */
+/* ── Right: System Island ───────────────────────────────────────────────── */
 
 #system-island {
   padding: 3px 10px 3px 8px;
@@ -124,9 +115,9 @@ tooltip label {
 #backlight,
 #battery,
 #custom-power {
-  color: #f4e9f0;
+  color: #e4e4e7;
   background: transparent;
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 0 7px;
   margin: 0 1px;
   transition: background-color 120ms ease, color 120ms ease;
@@ -139,11 +130,11 @@ tooltip label {
 #backlight:hover,
 #battery:hover,
 #custom-power:hover {
-  background: rgba(244, 233, 240, 0.11);
+  background: rgba(255, 255, 255, 0.10);
 }
 
 #language {
-  color: #cdbcc1;
+  color: #a1a1aa;
   font-size: 12px;
   font-weight: 700;
 }
@@ -152,28 +143,28 @@ tooltip label {
 #bluetooth.disabled,
 #bluetooth.off,
 #wireplumber.muted {
-  color: #a39483;
+  color: #71717a;
 }
 
 #battery.charging,
 #battery.plugged {
-  color: #c2cf8a;
+  color: #14f1c9;
 }
 
 #battery.warning:not(.charging) {
-  color: #f2cc7e;
+  color: #ffd13b;
 }
 
 #battery.critical:not(.charging) {
-  color: #f0435a;
+  color: #ff4d6d;
 }
 
 #custom-power {
-  color: #e780aa;
+  color: #a1a1aa;
   padding: 0 6px 0 8px;
 }
 
 #custom-power:hover {
-  background: rgba(240, 67, 90, 0.20);
-  color: #ffb3c9;
+  background: rgba(255, 77, 109, 0.18);
+  color: #ff4d6d;
 }

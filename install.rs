@@ -1,5 +1,5 @@
-// install.rs — Instalador standalone en Rust (sin dependencias externas) para migrar
-// de Emaki Linux a Arch Linux puro con Niri + barra estilo Emaki (Waybar) + Zsh + Skwd Wallpapers.
+// install.rs — Instalador standalone en Rust (sin dependencias externas) para Arch Linux puro
+// con Niri + barra flotante Waybar + Zsh + Skwd Wallpapers.
 //
 // Compilar y ejecutar:
 //   rustc install.rs -O -o arch-install && ./arch-install
@@ -17,7 +17,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 // ── Paquetes Oficiales de Arch Linux (core / extra) ─────────────────────────
 
 const PACMAN_DESKTOP: &[&str] = &[
-    // Compositor Niri + barra y utilidades estilo Emaki en Arch puro
+    // Compositor Niri + barra Waybar y utilidades Wayland
     "niri",
     "xwayland-satellite",
     "waybar",
@@ -52,11 +52,9 @@ const PACMAN_DESKTOP: &[&str] = &[
     "blueman",
     "wpa_supplicant",
     "wireless-regdb",
-    // Greeter, temas, íconos y fuentes
+    // Greeter, íconos y fuentes
     "greetd",
     "greetd-tuigreet",
-    "qt6ct",
-    "breeze-icons",
     "adwaita-icon-theme",
     "appmenu-gtk-module",
     "libappindicator",
@@ -115,7 +113,6 @@ const PACMAN_SHELL_CLI: &[&str] = &[
 
 const PACMAN_DEV: &[&str] = &[
     "rust",
-    "go",
     "nodejs",
     "pnpm",
     "python",
@@ -130,8 +127,6 @@ const PACMAN_APPS: &[&str] = &[
     "discord",
     "obsidian",
     "libresprite",
-    "virtualbox",
-    "virtualbox-host-dkms",
     "libvirt",
     "dnsmasq",
 ];
@@ -213,8 +208,12 @@ const EXCLUDED_SUMMARY: &[(&str, &str)] = &[
         "jdk-openjdk, java-runtime-common, java-environment-common, sklauncher-bin (Minecraft), jadx, apktool",
     ),
     (
-        "Paquetes propios de Emaki",
-        "emaki, emaki-config, emaki-desktop, emaki-themes, emaki-nvidia, niri-emaki, quickshell-emaki, emaki-font-iosevka",
+        "VirtualBox y Go",
+        "virtualbox, virtualbox-host-dkms, ~/VirtualBox VMs, ~/.config/VirtualBox, go, ~/.config/go",
+    ),
+    (
+        "Todo lo de Emaki (paquetes, temas, colores y fondos)",
+        "emaki*, niri-emaki, quickshell-emaki, emaki-themes, qt6ct emaki, emaki-ring.png",
     ),
     (
         "Secretos y datos privados",
@@ -261,7 +260,7 @@ fn parse_args() -> Result<Options, String> {
 
 fn print_help() {
     println!(
-        r#"Arch Puro Dotfiles & Package Installer (migración desde Emaki)
+        r#"Arch Puro Dotfiles & Package Installer
 
 USO:
   rustc install.rs -O -o arch-install && ./arch-install [OPCIONES]
@@ -270,7 +269,7 @@ USO:
 OPCIONES:
   --dry-run         Muestra todo lo que se haría sin ejecutar cambios reales
   --list            Muestra la lista completa de qué se instala/guarda y qué se excluye
-  --only-configs    Solo copia dotfiles, barra estilo Emaki, scripts y wallpapers
+  --only-configs    Solo copia dotfiles, barra Waybar, scripts y wallpapers
   --only-packages   Solo instala paquetes (pacman, AUR, cargo), omite dotfiles
   --no-nvidia       Omite drivers NVIDIA (nvidia-open, nvidia-prime, etc.)
   --no-steam        Omite el cliente Steam y el backend skwd-deck-steamworks-bin
@@ -287,7 +286,7 @@ fn print_inventory(opts: &Options) {
     println!("==================================================================\n");
 
     println!("[+] PAQUETES OFICIALES (pacman)");
-    println!("  Desktop / Niri / Waybar Emaki ({}):", PACMAN_DESKTOP.len());
+    println!("  Desktop / Niri / Waybar ({}):", PACMAN_DESKTOP.len());
     println!("    {}\n", PACMAN_DESKTOP.join(", "));
     println!("  Shell / CLI ({}):", PACMAN_SHELL_CLI.len());
     println!("    {}\n", PACMAN_SHELL_CLI.join(", "));
@@ -324,18 +323,17 @@ fn print_inventory(opts: &Options) {
 
     println!("[+] CONFIGS Y ASSETS GUARDADOS EN ESTE REPO");
     println!("  - ~/.zshrc (ForgeSH fetch + aliases + historial + predicciones case-insensitive)");
-    println!("  - ~/.config/niri/config.kdl (standalone para Arch puro + monitores DP-2/eDP-1 + atajos)");
-    println!("  - ~/.config/waybar/{{config.jsonc,style.css}} (barra flotante estilo Emaki)");
+    println!("  - ~/.config/niri/config.kdl (Arch puro + monitores DP-2/eDP-1 + atajos)");
+    println!("  - ~/.config/waybar/{{config.jsonc,style.css}} (barra flotante minimalista oscura)");
     println!("  - ~/.config/fuzzel/fuzzel.ini, ~/.config/mako/config, ~/.config/hypr/hyprlock.conf");
-    println!("  - ~/.config/kitty/kitty.conf (tema Emaki incluido sin depender de /usr/share/emaki)");
+    println!("  - ~/.config/kitty/kitty.conf (minimalista oscuro + zsh)");
     println!("  - ~/.config/skwd-wall-v2/ (config.json + plantillas matugen)");
     println!("  - ~/.config/wpaperd/config.toml");
     println!("  - ~/.config/nvim/{{init.lua,lazy-lock.json}}");
-    println!("  - ~/.config/qt6ct/{{qt6ct.conf,colors/emaki.conf}}");
     println!("  - ~/.config/topgrade.toml, ~/.config/fish/config.fish");
     println!("  - ~/.config/zed/settings.json, ~/.config/Code/User/settings.json");
     println!("  - ~/.local/bin/{{power-menu.sh,clipboard-menu.sh}}");
-    println!("  - ~/Pictures/Wallpapers/{{espada.png,emaki-ring.png}}\n");
+    println!("  - ~/Pictures/Wallpapers/espada.png\n");
 
     println!("[-] EXCLUIDOS INTENCIONALMENTE");
     for (category, details) in EXCLUDED_SUMMARY {
@@ -591,7 +589,7 @@ fn install_cargo_binaries(home: &Path, opts: &Options) -> Result<(), String> {
 }
 
 fn deploy_configs(root: &Path, home: &Path, opts: &Options) -> Result<(), String> {
-    println!("\n==> [4/5] Desplegando dotfiles, barra estilo Emaki, scripts y wallpapers...");
+    println!("\n==> [4/5] Desplegando dotfiles, barra Waybar, scripts y wallpapers...");
     let ts = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|d| d.as_secs())
@@ -648,8 +646,6 @@ fn deploy_configs(root: &Path, home: &Path, opts: &Options) -> Result<(), String
         ("hypr/hyprlock.conf", dst_cfg.join("hypr/hyprlock.conf"), false, false),
         ("kitty/kitty.conf", dst_cfg.join("kitty/kitty.conf"), false, false),
         ("wpaperd/config.toml", dst_cfg.join("wpaperd/config.toml"), true, false),
-        ("qt6ct/qt6ct.conf", dst_cfg.join("qt6ct/qt6ct.conf"), true, false),
-        ("qt6ct/colors/emaki.conf", dst_cfg.join("qt6ct/colors/emaki.conf"), false, false),
         ("nvim/init.lua", dst_cfg.join("nvim/init.lua"), false, false),
         ("nvim/lazy-lock.json", dst_cfg.join("nvim/lazy-lock.json"), false, false),
         ("zed/settings.json", dst_cfg.join("zed/settings.json"), false, false),
@@ -752,7 +748,7 @@ fn configure_services_and_shell(opts: &Options) -> Result<(), String> {
     }
 
     if let Ok(user) = env::var("USER") {
-        for group in ["libvirt", "vboxusers"] {
+        for group in ["libvirt"] {
             let group_exists = Command::new("getent")
                 .args(["group", group])
                 .output()
@@ -814,7 +810,7 @@ fn main() -> ExitCode {
     };
 
     println!("==================================================================");
-    println!("  Migración a Arch Linux Puro (Niri + Barra estilo Emaki)");
+    println!("  Instalador Arch Linux Puro (Niri + Waybar + Zsh + Skwd)");
     if opts.dry_run {
         println!("  MODO SIMULACIÓN (--dry-run): no se realizarán cambios");
     }
@@ -840,7 +836,7 @@ fn main() -> ExitCode {
             println!("\n==> ¡Listo! Migración completada.");
             println!("    Siguientes pasos recomendados en Arch puro:");
             println!("    1. Configura /etc/greetd/config.toml para iniciar `niri-session` (o lanza `niri-session` desde TTY).");
-            println!("    2. Reinicia sesión para activar Zsh, grupos (libvirt/vboxusers) y skwd-walld.service.");
+            println!("    2. Reinicia sesión para activar Zsh, grupo libvirt y skwd-walld.service.");
             println!("    3. Si usas fondos de Wallpaper Engine en Skwd Wall v2, inicia sesión en Steam o copia tu respaldo de");
             println!("       ~/.local/share/Steam/steamapps/workshop/content/431960.");
             ExitCode::SUCCESS
