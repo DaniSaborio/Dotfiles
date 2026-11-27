@@ -58,8 +58,7 @@ const PACMAN_DESKTOP: &[&str] = &[
     "adwaita-icon-theme",
     "appmenu-gtk-module",
     "libappindicator",
-    "kwallet",
-    "kwallet-pam",
+    "gnome-keyring",
     "noto-fonts",
     "noto-fonts-emoji",
     "ttf-terminus-nerd",
@@ -204,8 +203,12 @@ const EXCLUDED_SUMMARY: &[(&str, &str)] = &[
         "jdk-openjdk, java-runtime-common, java-environment-common, sklauncher-bin (Minecraft), jadx, apktool",
     ),
     (
-        "VirtualBox, Go y Dolphin",
-        "virtualbox, virtualbox-host-dkms, go, dolphin, ffmpegthumbs, kdegraphics-thumbnailers, kimageformats (se usa yazi)",
+        "Todo lo de KDE (Plasma / KF6)",
+        "dolphin, kwallet, kwallet-pam, ffmpegthumbs, kdegraphics-thumbnailers, kimageformats, kf6/* (se usa yazi + gnome-keyring)",
+    ),
+    (
+        "VirtualBox y Go",
+        "virtualbox, virtualbox-host-dkms, ~/VirtualBox VMs, ~/.config/VirtualBox, go, ~/.config/go",
     ),
     (
         "Todo lo de Emaki (paquetes, temas, colores y fondos)",

@@ -28,7 +28,7 @@ Este documento detalla exactamente qué paquetes, configuraciones, scripts y arc
 - **Entorno Niri + Waybar + Wayland:**
   `niri`, `xwayland-satellite`, `waybar`, `fuzzel`, `mako`, `hyprlock`, `swayidle`, `polkit-gnome`, `xdg-desktop-portal-gnome`, `xdg-desktop-portal-gtk`, `wpaperd`, `wl-clipboard`, `cliphist`, `grim`, `slurp`, `wlsunset`, `udiskie`, `greetd`, `greetd-tuigreet`
 - **Audio, Red, Bluetooth, Energía y Fuentes:**
-  `pipewire`, `pipewire-pulse`, `wireplumber`, `alsa-utils`, `rtkit`, `playerctl`, `brightnessctl`, `power-profiles-daemon`, `upower`, `networkmanager`, `bluez`, `bluez-utils`, `blueman`, `wpa_supplicant`, `wireless-regdb`, `adwaita-icon-theme`, `appmenu-gtk-module`, `libappindicator`, `kwallet`, `kwallet-pam`, `noto-fonts`, `noto-fonts-emoji`, `ttf-terminus-nerd`, `terminus-font`, `libjxl`, `imagemagick`, `ffmpeg`, `sox`
+  `pipewire`, `pipewire-pulse`, `wireplumber`, `alsa-utils`, `rtkit`, `playerctl`, `brightnessctl`, `power-profiles-daemon`, `upower`, `networkmanager`, `bluez`, `bluez-utils`, `blueman`, `wpa_supplicant`, `wireless-regdb`, `adwaita-icon-theme`, `appmenu-gtk-module`, `libappindicator`, `gnome-keyring`, `noto-fonts`, `noto-fonts-emoji`, `ttf-terminus-nerd`, `terminus-font`, `libjxl`, `imagemagick`, `ffmpeg`, `sox`
 - **Shell y Utilidades CLI:**
   `kitty`, `zsh`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `fish`, `git`, `base-devel`, `neovim`, `lazygit`, `yazi`, `eza`, `bat`, `fd`, `tree`, `less`, `jq`, `wget`, `zip`, `unzip`, `fastfetch`, `btop`, `gtop`, `rclone`, `inotify-tools`, `openssh`, `sshpass`, `tailscale`, `ansible`, `baobab`, `ntfs-3g`, `pacman-contrib`, `reflector`, `gemini-cli`
 - **Desarrollo:**
@@ -74,7 +74,7 @@ Este documento detalla exactamente qué paquetes, configuraciones, scripts y arc
 | **Java y dependientes de Java** | `jdk-openjdk`, `java-runtime-common`, `java-environment-common`, `sklauncher-bin` (Minecraft), `~/.java/`, `~/.openjfx/`, `~/.gervill/`, `~/.config/jadx/`, `~/.local/share/apktool/` | Solicitado explícitamente |
 | **VirtualBox** | `virtualbox`, `virtualbox-host-dkms`, grupo `vboxusers`, `~/VirtualBox VMs/`, `~/.config/VirtualBox/` | Solicitado explícitamente |
 | **Go** | `go`, `~/.config/go/` | Solicitado explícitamente |
-| **Dolphin y extras KDE** | `dolphin`, `ffmpegthumbs`, `kdegraphics-thumbnailers`, `kimageformats` | Solicitado explícitamente (reemplazado por `yazi` en `Mod+E`) |
+| **Todo lo de KDE (Plasma / KF6)** | `dolphin`, `kwallet`, `kwallet-pam`, `ffmpegthumbs`, `kdegraphics-thumbnailers`, `kimageformats`, `breeze-icons`, `kf6/*`, `kde-colors.colors` | Solicitado explícitamente (cero paquetes KDE; reemplazado por `yazi` y `gnome-keyring`) |
 | **Iosevka Nerd Font** | `ttf-iosevka-nerd` (~1.14 GiB) | Reemplazada por `ttf-terminus-nerd` (~31.7 MiB, estilo pixelado) |
 | **Todo lo de Emaki (paquetes, tema, colores y fondos)** | `emaki`, `emaki-config`, `emaki-desktop`, `emaki-themes`, `emaki-keyring`, `emaki-mirrorlist`, `emaki-nvidia`, `emaki-font-iosevka`, `niri-emaki`, `quickshell-emaki`, `xdg-desktop-portal-gnome-emaki`, `qt6ct` + paleta Emaki, `breeze-icons`, `emaki-ring.png` | Solicitado explícitamente (Arch puro minimalista sin temática Emaki) |
 | **Huérfanos de compilación AUR y debug** | `paru-bin-debug`, `boost`, `catch2`, `cpp-jwt`, `cubeb`, `doxygen`, `ffmpeg4.4`, `gendesk`, `lua54`, `patchelf`, `protobuf`, `python-build`, `python-installer`, `rapidjson`, `robin-map`, `spirv-headers`, `vulkan-memory-allocator` | Dependencias temporales de compilación (`makedepends`) |
