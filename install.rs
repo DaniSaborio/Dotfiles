@@ -62,13 +62,9 @@ const PACMAN_DESKTOP: &[&str] = &[
     "kwallet-pam",
     "noto-fonts",
     "noto-fonts-emoji",
-    "ttf-iosevka-nerd",
+    "ttf-terminus-nerd",
     "terminus-font",
-    // Archivos y multimedia
-    "dolphin",
-    "ffmpegthumbs",
-    "kdegraphics-thumbnailers",
-    "kimageformats",
+    // Multimedia
     "libjxl",
     "imagemagick",
     "ffmpeg",
@@ -208,8 +204,8 @@ const EXCLUDED_SUMMARY: &[(&str, &str)] = &[
         "jdk-openjdk, java-runtime-common, java-environment-common, sklauncher-bin (Minecraft), jadx, apktool",
     ),
     (
-        "VirtualBox y Go",
-        "virtualbox, virtualbox-host-dkms, ~/VirtualBox VMs, ~/.config/VirtualBox, go, ~/.config/go",
+        "VirtualBox, Go y Dolphin",
+        "virtualbox, virtualbox-host-dkms, go, dolphin, ffmpegthumbs, kdegraphics-thumbnailers, kimageformats (se usa yazi)",
     ),
     (
         "Todo lo de Emaki (paquetes, temas, colores y fondos)",

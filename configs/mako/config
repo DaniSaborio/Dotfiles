@@ -1,6 +1,6 @@
 # Mako — Minimal dark Wayland notifications (Pure Arch)
 
-font=Noto Sans 11
+font=Terminess Nerd Font Mono 12
 background-color=#111114e6
 text-color=#f4f4f5
 border-color=#3f3f46ff
