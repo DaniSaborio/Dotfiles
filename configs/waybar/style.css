@@ -1,0 +1,179 @@
+/* Waybar — Pure Arch imitation of Emaki's floating liquid-glass top bar
+ * Palette from Emaki ShellPalette.qml & kitty/theme.conf:
+ *   Background / Plate : rgba(20, 16, 13, 0.86) (#14100d)
+ *   Surface High       : rgba(42, 33, 26, 0.90) (#2a211a)
+ *   Ink                : #f2e6d8 / #f4e9f0
+ *   Muted              : #a39483
+ *   Accent (Rose)      : #e780aa
+ *   Glass Rim          : rgba(244, 233, 240, 0.18)
+ *   Critical           : #f0435a
+ */
+
+* {
+  font-family: "Iosevka Nerd Font Mono", "Noto Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: #f2e6d8;
+}
+
+tooltip {
+  background: rgba(28, 22, 18, 0.95);
+  color: #f2e6d8;
+  border: 1px solid rgba(244, 233, 240, 0.18);
+  border-radius: 14px;
+  padding: 6px 10px;
+}
+
+tooltip label {
+  color: #f2e6d8;
+}
+
+/* ── Floating Glass Islands ─────────────────────────────────────────────── */
+
+#custom-launcher,
+#workspaces,
+#clock,
+#system-island {
+  background: rgba(20, 16, 13, 0.84);
+  border: 1px solid rgba(244, 233, 240, 0.16);
+  border-radius: 18px;
+  min-height: 34px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* ── Left Island 1: Launcher Button (Arch Rose Accent) ──────────────────── */
+
+#custom-launcher {
+  color: #e780aa;
+  font-size: 16px;
+  min-width: 36px;
+  padding: 0 11px 0 10px;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+#custom-launcher:hover {
+  background: rgba(231, 128, 170, 0.18);
+  border-color: rgba(231, 128, 170, 0.55);
+}
+
+/* ── Left Island 2: Niri Workspaces ─────────────────────────────────────── */
+
+#workspaces {
+  padding: 3px 6px;
+}
+
+#workspaces button {
+  color: rgba(244, 233, 240, 0.55);
+  background: transparent;
+  border-radius: 14px;
+  min-width: 26px;
+  padding: 0 7px;
+  margin: 0 1px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+#workspaces button:hover {
+  color: #f4e9f0;
+  background: rgba(244, 233, 240, 0.10);
+}
+
+#workspaces button.active {
+  color: #f4e9f0;
+  font-weight: 700;
+  background: rgba(231, 128, 170, 0.28);
+  border: 1px solid rgba(231, 128, 170, 0.55);
+}
+
+#workspaces button.urgent {
+  color: #14100d;
+  background: #f0435a;
+}
+
+/* ── Center Island: Clock & Date ────────────────────────────────────────── */
+
+#clock {
+  color: #f2e6d8;
+  padding: 0 16px;
+  letter-spacing: 0.2px;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+#clock:hover {
+  background: rgba(42, 33, 26, 0.90);
+  border-color: rgba(244, 233, 240, 0.28);
+}
+
+/* ── Right Island: System Controls ──────────────────────────────────────── */
+
+#system-island {
+  padding: 3px 10px 3px 8px;
+}
+
+#tray,
+#language,
+#network,
+#bluetooth,
+#wireplumber,
+#backlight,
+#battery,
+#custom-power {
+  color: #f4e9f0;
+  background: transparent;
+  border-radius: 12px;
+  padding: 0 7px;
+  margin: 0 1px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+#language:hover,
+#network:hover,
+#bluetooth:hover,
+#wireplumber:hover,
+#backlight:hover,
+#battery:hover,
+#custom-power:hover {
+  background: rgba(244, 233, 240, 0.11);
+}
+
+#language {
+  color: #cdbcc1;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#network.disconnected,
+#bluetooth.disabled,
+#bluetooth.off,
+#wireplumber.muted {
+  color: #a39483;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: #c2cf8a;
+}
+
+#battery.warning:not(.charging) {
+  color: #f2cc7e;
+}
+
+#battery.critical:not(.charging) {
+  color: #f0435a;
+}
+
+#custom-power {
+  color: #e780aa;
+  padding: 0 6px 0 8px;
+}
+
+#custom-power:hover {
+  background: rgba(240, 67, 90, 0.20);
+  color: #ffb3c9;
+}

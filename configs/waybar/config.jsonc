@@ -1,0 +1,143 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 36,
+  "margin-top": 8,
+  "margin-left": 10,
+  "margin-right": 10,
+  "margin-bottom": 0,
+  "spacing": 8,
+
+  "modules-left": [
+    "custom/launcher",
+    "niri/workspaces"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "group/system-island"
+  ],
+
+  "custom/launcher": {
+    "format": "󰣇",
+    "tooltip": true,
+    "tooltip-format": "Launcher (Super+D) · Right-click: Skwd Wallpapers",
+    "on-click": "fuzzel",
+    "on-click-right": "skwd-wall-v2"
+  },
+
+  "niri/workspaces": {
+    "format": "{index}",
+    "current-only": false,
+    "all-outputs": false
+  },
+
+  "clock": {
+    "format": "<b>{:%H:%M}</b>  <span color='#a39483'>{:%a %d %b}</span>",
+    "format-alt": "<b>{:%H:%M:%S}</b>  <span color='#a39483'>{:%A, %d %B %Y}</span>",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#f2e6d8'><b>{}</b></span>",
+        "days": "<span color='#cdbcc1'>{}</span>",
+        "weekdays": "<span color='#a39483'><b>{}</b></span>",
+        "today": "<span color='#e780aa'><b><u>{}</u></b></span>"
+      }
+    }
+  },
+
+  "group/system-island": {
+    "orientation": "horizontal",
+    "modules": [
+      "tray",
+      "niri/language",
+      "network",
+      "bluetooth",
+      "wireplumber",
+      "backlight",
+      "battery",
+      "custom/power"
+    ]
+  },
+
+  "tray": {
+    "icon-size": 15,
+    "spacing": 8
+  },
+
+  "niri/language": {
+    "format": "{}",
+    "format-es": "ES",
+    "format-en": "US",
+    "format-latam": "LA",
+    "tooltip-format": "Keyboard layout: {} (Super+Space)"
+  },
+
+  "network": {
+    "format-wifi": "{icon}",
+    "format-ethernet": "󰈀",
+    "format-linked": "󰈀",
+    "format-disconnected": "󰤭",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click": "kitty -e nmtui"
+  },
+
+  "bluetooth": {
+    "format": "󰂯",
+    "format-disabled": "󰂲",
+    "format-off": "󰂲",
+    "format-connected": "󰂱",
+    "tooltip-format": "{controller_alias}\t{controller_address}",
+    "tooltip-format-connected": "{controller_alias}\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias} ({device_battery_percentage}%)",
+    "on-click": "blueman-manager"
+  },
+
+  "wireplumber": {
+    "format": "{icon}",
+    "format-muted": "󰖁",
+    "format-icons": ["󰕿", "󰖀", "󰕾"],
+    "max-volume": 150,
+    "scroll-step": 5,
+    "tooltip-format": "Volume: {volume}% · {node_name}",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%-"
+  },
+
+  "backlight": {
+    "device": "amdgpu_bl1",
+    "format": "{icon}",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "tooltip-format": "Brightness: {percent}%",
+    "on-scroll-up": "brightnessctl --class=backlight set +5%",
+    "on-scroll-down": "brightnessctl --class=backlight set 5%-"
+  },
+
+  "battery": {
+    "states": {
+      "warning": 25,
+      "critical": 12
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "tooltip-format": "{timeTo}\nPower: {power:.1f}W"
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "tooltip": true,
+    "tooltip-format": "Power menu (Super+Esc)",
+    "on-click": "~/.local/bin/power-menu.sh"
+  }
+}

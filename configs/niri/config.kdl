@@ -1,0 +1,248 @@
+// Standalone Pure Arch Niri configuration
+// Migrated from Emaki defaults + personal displays + personal keybindings
+
+prefer-no-csd
+
+// ── Displays (from Emaki displays.kdl) ─────────────────────────────────
+output "DP-2" {
+    mode "2560x1440@200.000"
+    scale 1.0
+    transform "normal"
+    position x=1920 y=0
+    focus-at-startup
+}
+
+output "eDP-1" {
+    mode "1920x1080@120.002"
+    scale 1.0
+    transform "normal"
+    position x=0 y=0
+}
+
+// ── Autostart (Pure Arch replacements for Emaki shell) ─────────────────
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
+spawn-at-startup "udiskie" "--no-automount"
+// Skwd Wall v2 daemon is enabled via systemd user service (skwd-walld.service).
+// Uncomment wpaperd below only if you disable skwd-walld and want static fallback:
+// spawn-at-startup "wpaperd"
+
+// ── Appearance & Layout (Emaki warm dark rose theme) ───────────────────
+layout {
+    gaps 6
+    background-color "#14100d"
+
+    focus-ring {
+        off
+    }
+
+    border {
+        on
+        width 2
+        active-color "#e780aaff"
+        inactive-color "#2c241eff"
+    }
+
+    shadow {
+        on
+        softness 8
+        spread 0
+        offset x=0 y=0
+        color "#00000080"
+    }
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+
+    default-column-width { proportion 1.0; }
+}
+
+blur {
+    passes 3
+    offset 5.0
+    noise 0.02
+    saturation 1.5
+}
+
+window-rule {
+    geometry-corner-radius 16
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id="^kitty$"
+    background-effect {
+        blur true
+    }
+}
+
+animations {
+    window-open {
+        duration-ms 150
+        curve "ease-out-expo"
+    }
+    window-close {
+        duration-ms 150
+        curve "ease-out-quad"
+    }
+}
+
+// ── Workspaces ─────────────────────────────────────────────────────────
+workspace "1"
+workspace "2"
+workspace "3"
+workspace "4"
+workspace "5"
+workspace "6"
+workspace "7"
+workspace "8"
+workspace "9"
+workspace "10"
+
+// ── Environment & Cursor ───────────────────────────────────────────────
+environment {
+    QT_QPA_PLATFORMTHEME "qt6ct"
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+}
+
+cursor {
+    xcursor-size 24
+}
+
+// ── Input ──────────────────────────────────────────────────────────────
+input {
+    mod-key "Super"
+    disable-power-key-handling
+
+    keyboard {
+        xkb {
+            layout "latam,us,es"
+        }
+    }
+
+    touchpad {
+        tap
+        dwt
+        dwtp
+        natural-scroll
+    }
+}
+
+// ── Miscellaneous ──────────────────────────────────────────────────────
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+hotkey-overlay {
+    skip-at-startup
+    hide-not-bound
+}
+
+recent-windows {
+    binds {
+        Mod+Tab { next-window; }
+        Mod+Shift+Tab { previous-window; }
+        Mod+grave { next-window filter="app-id"; }
+        Mod+Shift+grave { previous-window filter="app-id"; }
+    }
+}
+
+// ── Key Bindings ───────────────────────────────────────────────────────
+binds {
+    // Navigation
+    Mod+Left  { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up    { focus-window-or-workspace-up; }
+    Mod+Down  { focus-window-or-workspace-down; }
+
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+Up    { move-window-up-or-to-workspace-up; }
+    Mod+Shift+Down  { move-window-down-or-to-workspace-down; }
+
+    Mod+Ctrl+Shift+Left  hotkey-overlay-title="Move column to left monitor"  { move-column-to-monitor-left; }
+    Mod+Ctrl+Shift+Right hotkey-overlay-title="Move column to right monitor" { move-column-to-monitor-right; }
+    Mod+Ctrl+Shift+Up    hotkey-overlay-title="Move column to monitor above" { move-column-to-monitor-up; }
+    Mod+Ctrl+Shift+Down  hotkey-overlay-title="Move column to monitor below" { move-column-to-monitor-down; }
+
+    // Workspaces
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
+
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+    Mod+Shift+0 { move-column-to-workspace 10; }
+
+    // Applications & Launcher
+    Mod+T          hotkey-overlay-title="Open terminal"    { spawn "kitty"; }
+    Mod+Return     hotkey-overlay-title="Open terminal"    { spawn "kitty"; }
+    Ctrl+Alt+T     hotkey-overlay-title="Emergency kitty"  { spawn "kitty"; }
+    Mod+E          hotkey-overlay-title="Open files"       { spawn "dolphin"; }
+    Mod+D          hotkey-overlay-title="Open launcher"    { spawn "fuzzel"; }
+
+    // Wallpaper Picker (Skwd Wall v2)
+    Mod+Alt_L repeat=false hotkey-overlay-title="Skwd Wallpaper" { spawn "skwd-wall-v2"; }
+    Mod+Alt_R repeat=false hotkey-overlay-title="Skwd Wallpaper" { spawn "skwd-wall-v2"; }
+    Alt+Super_L repeat=false hotkey-overlay-title="Skwd Wallpaper" { spawn "skwd-wall-v2"; }
+    Alt+Super_R repeat=false hotkey-overlay-title="Skwd Wallpaper" { spawn "skwd-wall-v2"; }
+
+    // Windows & Columns
+    Mod+Q            hotkey-overlay-title="Close window"            { close-window; }
+    Mod+C            hotkey-overlay-title="Close window"            { close-window; }
+    Mod+F                                                           { fullscreen-window; }
+    Mod+R                                                           { switch-preset-column-width; }
+    Mod+Minus        hotkey-overlay-title="Make column narrower"    { set-column-width "-10%"; }
+    Mod+Equal        hotkey-overlay-title="Make column wider"       { set-column-width "+10%"; }
+    Mod+M                                                           { maximize-column; }
+    Mod+Shift+F      hotkey-overlay-title="Float or tile window"    { toggle-window-floating; }
+    Mod+BracketLeft  hotkey-overlay-title="Consume/expel left"      { consume-or-expel-window-left; }
+    Mod+BracketRight hotkey-overlay-title="Consume/expel right"     { consume-or-expel-window-right; }
+    Mod+O            repeat=false                                   { toggle-overview; }
+
+    // System Utilities
+    Mod+Space        { switch-layout "next"; }
+    Mod+V            hotkey-overlay-title="Clipboard history"       { spawn-sh "~/.local/bin/clipboard-menu.sh"; }
+    Mod+L            allow-when-locked=true hotkey-overlay-title="Lock screen" { spawn "hyprlock"; }
+    Mod+Escape       hotkey-overlay-title="Power menu"              { spawn-sh "~/.local/bin/power-menu.sh"; }
+
+    // Screenshots & Hotkeys
+    Mod+Shift+S      hotkey-overlay-title="Interactive screenshot"  { screenshot; }
+    Print            { screenshot; }
+    Mod+Shift+Slash  { show-hotkey-overlay; }
+    Mod+Shift+Period { show-hotkey-overlay; }
+
+    // Media, Volume & Brightness (Personal overrides preserved)
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.5" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.5" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    XF86AudioMute        repeat=false allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute     repeat=false allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86AudioPlay        { spawn "playerctl" "play-pause"; }
+    XF86AudioPrev        { spawn "playerctl" "previous"; }
+    XF86AudioNext        { spawn "playerctl" "next"; }
+    XF86AudioMedia       repeat=false { spawn "playerctl" "play-pause"; }
+    XF86AudioStop        repeat=false { spawn "playerctl" "stop"; }
+
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--device=amdgpu_bl1" "set" "+5%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--device=amdgpu_bl1" "set" "5%-"; }
+    XF86KbdBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=leds" "--device=*::kbd_backlight" "set" "10%+"; }
+    XF86KbdBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=leds" "--device=*::kbd_backlight" "set" "10%-"; }
+}

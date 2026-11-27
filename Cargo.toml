@@ -1,0 +1,9 @@
+[package]
+name = "arch-dotfiles-installer"
+version = "1.0.0"
+edition = "2021"
+description = "Standalone Rust installer for migrating from Emaki Linux to pure Arch Linux with Niri, Emaki-style Waybar, Zsh, and Skwd Wallpapers"
+
+[[bin]]
+name = "install"
+path = "install.rs"

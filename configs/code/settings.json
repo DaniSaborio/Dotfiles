@@ -1,0 +1,22 @@
+{
+    "workbench.colorTheme": "JellyFish",
+    "explorer.confirmDelete": false,
+    "editor.minimap.renderCharacters": false,
+    "editor.minimap.enabled": false,
+    "git.openRepositoryInParentFolders": "always",
+    "explorer.confirmDragAndDrop": false,
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "explorer.confirmPasteNative": false,
+    "[markdown]": {
+        "editor.defaultFormatter": "yzhang.markdown-all-in-one"
+    },
+    "security.workspace.trust.banner": "always",
+    "claudeCode.preferredLocation": "panel",
+    "diffEditor.hideUnchangedRegions.enabled": true,
+    "documentViewer.enableMd": false,
+    "documentViewer.enableCsv": false,
+    "documentViewer.enableExcel": false,
+    "documentViewer.enableWord": false,
+    "documentViewer.enablePdf": false,
+    "claudeCode.hideOnboarding": true
+}

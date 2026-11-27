@@ -1,0 +1,5 @@
+/target/
+/arch-install
+*.swp
+*.swo
+.DS_Store

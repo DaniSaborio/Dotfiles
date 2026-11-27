@@ -1,0 +1,23 @@
+# Mako — Emaki warm dark glass notifications (pure Arch)
+
+font=Noto Sans 11
+background-color=#14100de6
+text-color=#f2e6d8
+border-color=#e780aa99
+border-size=1
+border-radius=16
+padding=14,16
+margin=12
+width=360
+default-timeout=5000
+ignore-timeout=0
+anchor=top-right
+layer=overlay
+
+[urgency=low]
+border-color=#2c241eff
+default-timeout=3000
+
+[urgency=high]
+border-color=#f0435aff
+default-timeout=0
